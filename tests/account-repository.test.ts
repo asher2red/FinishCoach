@@ -1,11 +1,10 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { emptyState } from "../src/domain/model";
-import { accountRepository, workspaceOf } from "../src/account/repository";
+import { supabaseRemote, workspaceOf } from "../src/account/repository";
+import { OfflineError } from "../src/account/sync";
 
 const mocks = vi.hoisted(() => ({
   getSession: vi.fn(),
-  getItem: vi.fn(),
-  setItem: vi.fn(),
   fetch: vi.fn(),
 }));
 vi.mock("../src/account/client", () => ({
@@ -14,8 +13,9 @@ vi.mock("../src/account/client", () => ({
   publishableKey: "test",
 }));
 vi.mock("../src/account/device-storage", () => ({
-  deviceStorage: { getItem: mocks.getItem, setItem: mocks.setItem },
+  deviceStorage: { getItem: vi.fn(), setItem: vi.fn(), removeItem: vi.fn() },
 }));
+vi.mock("../src/data/storage", () => ({ createLocalRepository: vi.fn() }));
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -26,45 +26,37 @@ beforeEach(() => {
   });
 });
 
-it("does not create an empty cloud workspace and saves using the current revision", async () => {
-  const stored = workspaceOf(emptyState());
+it("pulls the workspace revision and pushes with the expected revision", async () => {
+  const workspace = workspaceOf(emptyState());
   mocks.fetch
     .mockResolvedValueOnce(Response.json([]))
-    .mockResolvedValueOnce(Response.json(1))
+    .mockResolvedValueOnce(Response.json([{ revision: 3, payload: workspace }]))
+    .mockResolvedValueOnce(Response.json(4))
     .mockResolvedValueOnce(Response.json(null));
-  const repo = accountRepository("owner");
-  const state = (await repo.load())!;
-  expect(state).toMatchObject(stored);
-  await repo.commit(state);
-  expect(mocks.fetch).toHaveBeenCalledTimes(1);
+  const remote = supabaseRemote("owner");
+  expect(await remote.pull()).toBeNull();
+  expect(await remote.pull()).toEqual({ revision: 3, workspace });
+  expect(await remote.push(3, workspace)).toBe(4);
+  expect(await remote.push(3, workspace)).toBeNull();
+  const [url, init] = mocks.fetch.mock.calls[2];
+  expect(url).toBe("https://example.test/rest/v1/rpc/save_account_workspace");
+  expect(init.headers.Authorization).toBe("Bearer owner-token");
+  expect(JSON.parse(init.body)).toEqual({
+    expected_revision: 3,
+    workspace,
+  });
+});
 
-  state.projects.push({
-    id: "project",
-    title: "Read a book",
-    description: null,
-    startedAt: "2026-11-24",
-    targetDate: null,
-    status: "active",
-    completedAt: null,
-    completionCriteria: null,
-    createdAt: "2026-11-24T00:00:00.000Z",
-    updatedAt: "2026-11-24T00:00:00.000Z",
-    deletedAt: null,
-  });
-  await repo.commit(state);
-  expect(JSON.parse(mocks.fetch.mock.calls[1][1].body)).toEqual({
-    expected_revision: 0,
-    workspace: workspaceOf(state),
-  });
-  state.projects[0].title = "Read two books";
-  await expect(repo.commit(state)).rejects.toThrow();
-  expect(JSON.parse(mocks.fetch.mock.calls[2][1].body).expected_revision).toBe(
-    1,
+it("reports an unreachable server as offline", async () => {
+  mocks.fetch.mockRejectedValueOnce(new TypeError("Network request failed"));
+  await expect(supabaseRemote("owner").pull()).rejects.toBeInstanceOf(
+    OfflineError,
   );
 });
 
 it("never uses another account session to access this workspace", async () => {
-  const repo = accountRepository("other");
-  await expect(repo.load()).rejects.toThrow("Account session unavailable");
+  await expect(supabaseRemote("other").pull()).rejects.toThrow(
+    "Account session unavailable",
+  );
   expect(mocks.fetch).not.toHaveBeenCalled();
 });

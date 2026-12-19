@@ -13,6 +13,11 @@ export const resources = {
     "account.providerUnavailable": "이 로그인 방식은 아직 설정되지 않았습니다.",
     "account.refresh": "계정 데이터 새로고침",
     "account.signOut": "로그아웃",
+    "account.syncError": "동기화하지 못했습니다. 변경 사항은 이 기기에 안전하게 저장되어 있습니다.",
+    "account.syncNow": "지금 동기화",
+    "account.syncOffline": "오프라인 · 변경 사항은 이 기기에 저장되고 연결되면 동기화됩니다.",
+    "account.syncSynced": "모든 변경 사항이 동기화되었습니다.",
+    "account.syncSyncing": "동기화 중…",
     "account.title": "내 계정",
     "achievements.activeDays": "30일 중 {count}일에 할 일을 완료했어요.",
     "achievements.almost": "이제 조금만 더!",
@@ -420,6 +425,11 @@ export const resources = {
     "account.providerUnavailable": "This sign-in method has not been configured yet.",
     "account.refresh": "Refresh account data",
     "account.signOut": "Sign out",
+    "account.syncError": "Couldn't sync. Your changes are saved safely on this device.",
+    "account.syncNow": "Sync now",
+    "account.syncOffline": "Offline · Changes are saved on this device and sync when you reconnect.",
+    "account.syncSynced": "All changes are synced.",
+    "account.syncSyncing": "Syncing…",
     "account.title": "Account",
     "achievements.activeDays": "You logged activity on {count} of 30 days.",
     "achievements.almost": "Almost there!",
@@ -830,6 +840,11 @@ export interface MessageParams {
   "account.providerUnavailable": Record<never, never>;
   "account.refresh": Record<never, never>;
   "account.signOut": Record<never, never>;
+  "account.syncError": Record<never, never>;
+  "account.syncNow": Record<never, never>;
+  "account.syncOffline": Record<never, never>;
+  "account.syncSynced": Record<never, never>;
+  "account.syncSyncing": Record<never, never>;
   "account.title": Record<never, never>;
   "achievements.activeDays": {"count": string | number};
   "achievements.almost": Record<never, never>;

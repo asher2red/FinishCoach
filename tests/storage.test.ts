@@ -70,3 +70,28 @@ describe("IndexedDB repository", () => {
     expect(await repository.load()).toEqual(emptyState());
   });
 });
+
+describe("workspace isolation", () => {
+  it("keeps guest and account data in separate databases", async () => {
+    const { createLocalRepository } = await import("../src/data/storage.web");
+    const guest = createLocalRepository();
+    const account = createLocalRepository("account-user-1");
+    const s = emptyState();
+    s.projects.push({
+      id: "p",
+      title: "Account only",
+      description: null,
+      startedAt: "2026-12-01",
+      targetDate: null,
+      completedAt: null,
+      status: "active",
+      completionCriteria: null,
+      createdAt: "2026-12-01T00:00:00.000Z",
+      updatedAt: "2026-12-01T00:00:00.000Z",
+      deletedAt: null,
+    });
+    await account.commit(s);
+    expect((await account.load())?.projects).toHaveLength(1);
+    expect((await guest.load())?.projects ?? []).toHaveLength(0);
+  });
+});

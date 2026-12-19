@@ -2,7 +2,12 @@ import { useEffect, useMemo, useRef } from "react";
 import { emptyState } from "../domain/model";
 import { reconcileNotifications } from "../services/notifications";
 import { AuthProvider, useAuth } from "../account/auth";
-import { accountRepository } from "../account/repository";
+import {
+  accountLocalRepository,
+  baseStore,
+  supabaseRemote,
+} from "../account/repository";
+import { createSync } from "../account/sync";
 import { WidgetSync } from "../widgets/WidgetSync";
 import { I18nProvider } from "../i18n/context";
 import { PurchaseProvider } from "../purchases/context";
@@ -48,8 +53,14 @@ function AppFrame() {
 function Workspace() {
   const { ready, session } = useAuth();
   const userId = session?.user.id;
-  const backend = useMemo(
-    () => (userId ? accountRepository(userId) : undefined),
+  const account = useMemo(
+    () =>
+      userId
+        ? {
+            backend: accountLocalRepository(userId),
+            sync: createSync(supabaseRemote(userId), baseStore(userId)),
+          }
+        : undefined,
     [userId],
   );
   const workspaceId = userId || "guest";
@@ -66,7 +77,7 @@ function Workspace() {
   }, [ready, workspaceId]);
   if (!ready) return null;
   return (
-    <Provider key={workspaceId} backend={backend}>
+    <Provider key={workspaceId} backend={account?.backend} sync={account?.sync}>
       <I18nProvider>
         <WidgetSync />
         <PurchaseProvider>

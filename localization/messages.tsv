@@ -11,6 +11,11 @@ account.online	같은 계정으로 로그인한 기기에서 루틴과 기록을
 account.providerUnavailable	이 로그인 방식은 아직 설정되지 않았습니다.	This sign-in method has not been configured yet.	Authentication status	src/account/auth.tsx
 account.refresh	계정 데이터 새로고침	Refresh account data	Account settings	src/ui/AccountSettings.tsx
 account.signOut	로그아웃	Sign out	Account settings	src/ui/AccountSettings.tsx
+account.syncError	동기화하지 못했습니다. 변경 사항은 이 기기에 안전하게 저장되어 있습니다.	Couldn't sync. Your changes are saved safely on this device.	Account sync status	src/ui/AccountSettings.tsx
+account.syncNow	지금 동기화	Sync now	Account settings	src/ui/AccountSettings.tsx
+account.syncOffline	오프라인 · 변경 사항은 이 기기에 저장되고 연결되면 동기화됩니다.	Offline · Changes are saved on this device and sync when you reconnect.	Account sync status	src/ui/AccountSettings.tsx
+account.syncSynced	모든 변경 사항이 동기화되었습니다.	All changes are synced.	Account sync status	src/ui/AccountSettings.tsx
+account.syncSyncing	동기화 중…	Syncing…	Account sync status	src/ui/AccountSettings.tsx
 account.title	내 계정	Account	Account settings	src/ui/AccountSettings.tsx
 achievements.activeDays	30일 중 {count}일에 할 일을 완료했어요.	You logged activity on {count} of 30 days.	Achievement progress and activity history	src/ui/Achievements.tsx
 achievements.almost	이제 조금만 더!	Almost there!	Achievement progress and activity history	src/ui/Achievements.tsx

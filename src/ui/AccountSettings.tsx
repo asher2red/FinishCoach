@@ -11,7 +11,7 @@ import { Button, Card, T } from "./design";
 export function AccountSettings() {
   const { t, text } = useI18n();
   const { session } = useAuth();
-  const { state, mutate, reload, busy, ready } = useStore();
+  const { state, mutate, busy, ready, syncStatus, syncNow } = useStore();
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState("");
   const run = async (action: () => Promise<void>) => {
@@ -41,10 +41,19 @@ export function AccountSettings() {
         <>
           {!!session.user.email && <T>{session.user.email}</T>}
           <T>{t("account.online")}</T>
+          <T>
+            {syncStatus === "syncing"
+              ? t("account.syncSyncing")
+              : syncStatus === "offline"
+                ? t("account.syncOffline")
+                : syncStatus === "error"
+                  ? t("account.syncError")
+                  : t("account.syncSynced")}
+          </T>
           <Button
-            title={t("account.refresh")}
-            disabled={pending || busy}
-            onPress={() => void reload()}
+            title={t("account.syncNow")}
+            disabled={pending || busy || syncStatus === "syncing"}
+            onPress={() => void syncNow()}
           />
           {ready && !hasWorkspaceData(state) && (
             <Button

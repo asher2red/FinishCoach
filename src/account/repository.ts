@@ -1,40 +1,38 @@
-import type { State } from "../domain/model";
-import { emptyState } from "../domain/model";
-import { normalizeSettings } from "../domain/settings";
 import type { Repository } from "../data/repository";
-import { LocalizedError } from "../i18n/core";
+import { createLocalRepository } from "../data/storage";
+import { normalizeSettings } from "../domain/settings";
+import { emptyWorkspace, workspaceOf, Workspace } from "../domain/workspace";
 import { cloud, projectUrl, publishableKey } from "./client";
 import { deviceStorage } from "./device-storage";
+import { OfflineError } from "./sync";
 
-export function workspaceOf(state: State) {
-  const { version, routines, occurrences, logs, projects, milestones } = state;
-  return { version, routines, occurrences, logs, projects, milestones };
+export { hasWorkspaceData, workspaceOf } from "../domain/workspace";
+
+export interface RemoteWorkspace {
+  revision: number;
+  workspace: Workspace;
+}
+export interface Remote {
+  pull(): Promise<RemoteWorkspace | null>;
+  /** Returns the new revision, or null when someone else saved first. */
+  push(expectedRevision: number, workspace: Workspace): Promise<number | null>;
+}
+export interface BaseStore {
+  load(): Promise<RemoteWorkspace | null>;
+  save(value: RemoteWorkspace): Promise<void>;
+  clear(): Promise<void>;
 }
 
-export function hasWorkspaceData(state: State) {
-  return Boolean(
-    state.routines.length ||
-    state.occurrences.length ||
-    state.logs.length ||
-    state.projects.length ||
-    state.milestones.length,
-  );
-}
-
-export function accountRepository(userId: string): Repository {
-  let revision = 0;
-  let loaded = false;
-  let saved = "";
-  const settingsKey = `finishcoach.settings.${userId}`;
-
+export function supabaseRemote(userId: string): Remote {
   async function request(path: string, body?: unknown) {
     const { data, error } = await cloud.auth.getSession();
     if (error || data.session?.user.id !== userId)
       throw new Error("Account session unavailable");
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
+    let response: Response;
     try {
-      const response = await fetch(`${projectUrl}/rest/v1/${path}`, {
+      response = await fetch(`${projectUrl}/rest/v1/${path}`, {
         method: body ? "POST" : "GET",
         headers: {
           apikey: publishableKey,
@@ -44,47 +42,66 @@ export function accountRepository(userId: string): Repository {
         body: body ? JSON.stringify(body) : undefined,
         signal: controller.signal,
       });
-      if (!response.ok)
-        throw new Error(`Workspace request failed (${response.status})`);
-      return await response.json();
+    } catch {
+      throw new OfflineError("Workspace server unreachable");
     } finally {
       clearTimeout(timeout);
     }
+    if (!response.ok)
+      throw new Error(`Workspace request failed (${response.status})`);
+    return response.status === 204 ? null : response.json();
   }
-
   return {
-    async load() {
+    async pull() {
       const rows = await request(
         `account_workspaces?select=revision,payload&user_id=eq.${encodeURIComponent(userId)}`,
       );
       const entry = rows[0];
-      const state: State = entry ? workspaceOf(entry.payload) : emptyState();
-      const settings = await deviceStorage.getItem(settingsKey);
-      state.settings = normalizeSettings(
-        settings ? JSON.parse(settings) : undefined,
-      );
-      revision = entry?.revision ?? 0;
-      saved = JSON.stringify(workspaceOf(state));
-      loaded = true;
-      return state;
+      return entry
+        ? { revision: entry.revision, workspace: workspaceOf(entry.payload) }
+        : null;
     },
-    async commit(state) {
-      if (!loaded) throw new Error("Workspace not loaded");
-      const workspace = workspaceOf(state);
-      const next = JSON.stringify(workspace);
-      if (next !== saved) {
-        const result = await request("rpc/save_account_workspace", {
-          expected_revision: revision,
-          workspace,
-        });
-        if (result === null) throw new LocalizedError("account.conflict");
-        revision = result;
-        saved = next;
-      }
-      await deviceStorage.setItem(
-        settingsKey,
-        JSON.stringify(normalizeSettings(state.settings)),
-      );
+    async push(expectedRevision, workspace) {
+      return request("rpc/save_account_workspace", {
+        expected_revision: expectedRevision,
+        workspace: workspaceOf(workspace),
+      });
     },
+  };
+}
+
+export function baseStore(userId: string): BaseStore {
+  const key = `finishcoach.sync.base.${userId}`;
+  return {
+    async load() {
+      const value = await deviceStorage.getItem(key);
+      return value ? JSON.parse(value) : null;
+    },
+    async save(value) {
+      await deviceStorage.setItem(key, JSON.stringify(value));
+    },
+    async clear() {
+      await deviceStorage.removeItem(key);
+    },
+  };
+}
+
+/** The signed-in account's on-device copy. Earlier versions kept settings in key-value storage. */
+export function accountLocalRepository(userId: string): Repository {
+  const local = createLocalRepository(`account-${userId}`);
+  return {
+    async load() {
+      const state = await local.load();
+      if (state) return state;
+      const legacy = await deviceStorage.getItem(
+        `finishcoach.settings.${userId}`,
+      );
+      if (!legacy) return null;
+      return {
+        ...emptyWorkspace(),
+        settings: normalizeSettings(JSON.parse(legacy)),
+      };
+    },
+    commit: (state) => local.commit(state),
   };
 }

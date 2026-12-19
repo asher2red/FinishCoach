@@ -9,6 +9,8 @@ flowchart TD
   Store --> Repository[Repository load / commit]
   Repository --> SQLite[모바일 SQLite]
   Repository --> IndexedDB[웹 IndexedDB]
+  Store --> Sync[계정 동기화 / 3-way 병합]
+  Sync --> Supabase[Supabase account_workspaces]
   Store --> Notification[플랫폼 알림 서비스]
 ```
 
@@ -49,9 +51,20 @@ flowchart TD
 
 스키마 버전은 1이다. 알 수 없는 저장 버전은 덮어쓰지 않고 초기화를 중단한다. 첫 배포이므로 과거 출시 스키마에 대한 마이그레이션은 없다. 이후 SQLite는 트랜잭션 마이그레이션, IndexedDB는 version upgrade를 단계별로 추가하고 실패 시 원본을 보존해야 한다.
 
-MVP Repository는 전체 상태를 하나의 Unit of Work로 교체한다. 소규모 개인 데이터의 연관 변경을 쉽게 원자화하지만 대량 기록에는 비효율적이다. 이후 엔티티 Repository와 증분 쿼리를 동일 경계 뒤에 추가한다. SQLite와 IndexedDB는 단일 기기/한 활성 탭 사용을 전제로 하며 다중 탭의 최종 저장 덮어쓰기를 중재하지 않는다.
+Repository는 전체 상태를 하나의 Unit of Work로 교체한다. 소규모 개인 데이터의 연관 변경을 쉽게 원자화하지만 대량 기록에는 비효율적이다. 이후 엔티티 Repository와 증분 쿼리를 동일 경계 뒤에 추가한다. SQLite와 IndexedDB는 단일 기기/한 활성 탭 사용을 전제로 하며 다중 탭의 최종 저장 덮어쓰기를 중재하지 않는다.
 
-동기화 추가 시 UUID와 UTC updatedAt, deletedAt을 사용하고 별도의 outbox, 기기 식별자, 서버 revision, 작업 idempotency key를 추가한다. 벽시계만으로 충돌을 해결하지 않는다. 동일 예정 항목의 완료 충돌은 실행 연결 키로 합치고, 완료 취소/재완료는 명령 revision으로 정렬한다. 프로젝트 제목 같은 사용자 편집 충돌은 양쪽 원본을 남기고 사용자에게 선택을 제공한다. 삭제 tombstone은 동기화된 모든 기기의 확인 이후에만 정리한다. 이 기능들은 현재 구현된 동기화 기능이 아닌 후속 설계이다.
+## 계정 동기화 (로컬 우선)
+
+게스트와 로그인 계정은 서로 다른 로컬 DB를 사용한다(SQLite `finish-coach-v1.db` / `finish-coach-account-<userId>.db`, IndexedDB `finish-coach-v1` / `finish-coach-account-<userId>`). 로그인 상태에서도 모든 명령은 로컬 DB에 먼저 commit하고 UI를 즉시 갱신한다. 네트워크 상태와 관계없이 앱을 사용할 수 있다.
+
+`src/account/sync.ts`는 로컬 commit 1.5초 뒤, 앱 시작·복귀 시, 활성 상태에서 5분마다, 사용자가 "지금 동기화"를 누를 때 실행된다.
+
+1. Supabase `account_workspaces`에서 revision과 workspace를 받는다.
+2. 마지막으로 합의한 workspace(base, 기기 key-value 저장소)를 기준으로 엔티티 단위 3-way 병합을 한다(`src/domain/workspace.ts`). 한쪽에만 있는 엔티티는 base에 없으면 새로 만든 것으로, base와 같으면 상대편에서 제거된 것으로 본다. 양쪽이 모두 바꾼 엔티티는 base와 같은 쪽을 버리고, 둘 다 다르면 updatedAt이 늦은 쪽을 택한다. 동률은 결정적으로 정해 모든 기기가 같은 결과에 수렴한다.
+3. 병합 후 불변식을 복구한다. 같은 루틴·날짜(또는 같은 시각)의 예정 항목은 완료 > 건너뜀 > 예정, 활성 기록 연결, 먼저 생성된 순으로 하나만 남기고 기록 연결을 옮긴다. 하나의 예정 항목에는 활성 완료 기록을 하나만 남기며 나머지는 deletedAt으로 보존한다.
+4. 병합 결과를 Provider 큐를 통해 로컬에 commit하고, 서버와 다르면 `save_account_workspace(expected_revision)`로 올린다. 다른 기기가 먼저 저장해 revision이 맞지 않으면 다시 받아 병합한다(최대 3회).
+
+jsonb는 키 순서를 보존하지 않으므로 비교는 키 정렬 JSON으로 한다. 설정은 기기별로 로컬에만 저장한다. 오프라인이면 상태를 "오프라인"으로 표시하고 다음 기회에 다시 동기화한다. 서버 workspace는 여전히 전체 문서 하나이므로 기록이 매우 많아지면 업로드 크기가 커진다. 웹 base는 localStorage 용량 한도를 받는다. 서로 다른 시간대의 두 기기는 각자 미래 예정을 다시 만들 수 있다.
 
 ## 알림
 
