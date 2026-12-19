@@ -1,5 +1,6 @@
 import type { Repository } from "../data/repository";
 import { createLocalRepository } from "../data/storage";
+import { emptyState } from "../domain/model";
 import { normalizeSettings } from "../domain/settings";
 import { emptyWorkspace, workspaceOf, Workspace } from "../domain/workspace";
 import { cloud, projectUrl, publishableKey } from "./client";
@@ -16,6 +17,8 @@ export interface Remote {
   pull(): Promise<RemoteWorkspace | null>;
   /** Returns the new revision, or null when someone else saved first. */
   push(expectedRevision: number, workspace: Workspace): Promise<number | null>;
+  /** Permanently deletes the account and its cloud workspace. */
+  deleteAccount(): Promise<void>;
 }
 export interface BaseStore {
   load(): Promise<RemoteWorkspace | null>;
@@ -67,6 +70,9 @@ export function supabaseRemote(userId: string): Remote {
         workspace: workspaceOf(workspace),
       });
     },
+    async deleteAccount() {
+      await request("rpc/delete_account", {});
+    },
   };
 }
 
@@ -104,4 +110,13 @@ export function accountLocalRepository(userId: string): Repository {
     },
     commit: (state) => local.commit(state),
   };
+}
+
+/** Deletes the account on the server, then everything this device kept for it. */
+export async function deleteAccount(userId: string) {
+  await supabaseRemote(userId).deleteAccount();
+  await createLocalRepository(`account-${userId}`).commit(emptyState());
+  await baseStore(userId).clear();
+  await deviceStorage.removeItem(`finishcoach.settings.${userId}`);
+  await cloud.auth.signOut({ scope: "local" });
 }

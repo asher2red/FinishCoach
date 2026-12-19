@@ -409,3 +409,9 @@ account.syncSynced,모든 변경 사항이 동기화되었습니다.,All changes
 account.syncOffline,오프라인 · 변경 사항은 이 기기에 저장되고 연결되면 동기화됩니다.,Offline · Changes are saved on this device and sync when you reconnect.,Account sync status,src/ui/AccountSettings.tsx
 account.syncError,동기화하지 못했습니다. 변경 사항은 이 기기에 안전하게 저장되어 있습니다.,Couldn't sync. Your changes are saved safely on this device.,Account sync status,src/ui/AccountSettings.tsx
 account.syncNow,지금 동기화,Sync now,Account settings,src/ui/AccountSettings.tsx
+account.delete,계정 삭제,Delete account,Account settings,src/ui/AccountSettings.tsx
+account.deleteWarning,계정과 서버에 동기화된 모든 루틴·기록·프로젝트가 영구 삭제되며 되돌릴 수 없습니다. 이 기기의 게스트 데이터는 그대로 남습니다.,"Your account and all routines, records and projects synced to the server will be permanently deleted. This can't be undone. Guest data on this device stays.",Account deletion confirmation,src/ui/AccountSettings.tsx
+account.deleteConfirm,영구 삭제,Delete permanently,Account deletion confirmation,src/ui/AccountSettings.tsx
+account.deleteCancel,취소,Cancel,Account deletion confirmation,src/ui/AccountSettings.tsx
+account.deleteFailed,계정을 삭제하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.,Couldn't delete the account. Check your connection and try again.,Account deletion error,src/ui/AccountSettings.tsx
+account.privacy,개인정보처리방침,Privacy policy,Account settings,src/ui/AccountSettings.tsx

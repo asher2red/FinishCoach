@@ -60,3 +60,11 @@ it("never uses another account session to access this workspace", async () => {
   );
   expect(mocks.fetch).not.toHaveBeenCalled();
 });
+
+it("deletes the account through the RPC that returns no content", async () => {
+  mocks.fetch.mockResolvedValueOnce(new Response(null, { status: 204 }));
+  await supabaseRemote("owner").deleteAccount();
+  expect(mocks.fetch.mock.calls[0][0]).toBe(
+    "https://example.test/rest/v1/rpc/delete_account",
+  );
+});

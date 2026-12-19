@@ -1,6 +1,13 @@
 # Finish Coach
 
-Android · iOS · Web에서 사용하는 로컬 우선 루틴·프로젝트 관리 앱입니다. Expo SDK 58, React Native, Expo Router, TypeScript strict를 사용하며 서버·로그인·AI API 없이 동작합니다.
+Android · iOS · Web에서 사용하는 로컬 우선 루틴·프로젝트 관리 앱입니다. Expo SDK 58, React Native, Expo Router, TypeScript strict를 사용합니다. 로그인 없이 게스트 모드로 모든 기능을 쓸 수 있고, 선택적으로 Google 로그인(Supabase)으로 여러 기기 간 동기화를 켤 수 있습니다.
+
+## 계정과 동기화
+
+- 로그인 상태에서도 데이터는 기기의 계정별 로컬 DB에 먼저 저장되고, 백그라운드에서 Supabase와 동기화됩니다. 오프라인에서도 사용할 수 있습니다. [설계](docs/ARCHITECTURE.md#계정-동기화-로컬-우선)
+- 서버 스키마는 `supabase/migrations/`에 있습니다. 새 마이그레이션은 Supabase 대시보드 SQL Editor나 `npx supabase db push`로 적용해야 앱의 해당 기능이 동작합니다.
+- 설정 > 내 계정에서 계정을 영구 삭제할 수 있습니다(`delete_account` RPC). 개인정보처리방침은 앱의 `/privacy` 화면이며 내용은 `src/legal/privacy.ts`에서 관리합니다.
+- Supabase 무료 플랜은 약 1주일간 요청이 없으면 프로젝트를 일시정지합니다. 정지되면 동기화만 멈추고 앱은 로컬 데이터로 계속 동작합니다.
 
 ## 실행
 

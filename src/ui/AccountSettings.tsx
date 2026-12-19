@@ -1,10 +1,15 @@
 import { useState } from "react";
+import { router } from "expo-router";
 import { useAuth, signInWithGoogle } from "../account/auth";
 import { cloud } from "../account/client";
-import { hasWorkspaceData, workspaceOf } from "../account/repository";
+import {
+  deleteAccount,
+  hasWorkspaceData,
+  workspaceOf,
+} from "../account/repository";
 import { repository } from "../data/storage";
 import { useStore } from "../data/context";
-import { errorMessage } from "../i18n/core";
+import { errorMessage, LocalizedError } from "../i18n/core";
 import { useI18n } from "../i18n/context";
 import { Button, Card, T } from "./design";
 
@@ -14,6 +19,7 @@ export function AccountSettings() {
   const { state, mutate, busy, ready, syncStatus, syncNow } = useStore();
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const run = async (action: () => Promise<void>) => {
     setFeedback("");
     setPending(true);
@@ -84,9 +90,46 @@ export function AccountSettings() {
               })
             }
           />
+          {!confirmDelete ? (
+            <Button
+              title={t("account.delete")}
+              disabled={pending || busy}
+              onPress={() => setConfirmDelete(true)}
+            />
+          ) : (
+            <>
+              <T>{t("account.deleteWarning")}</T>
+              <Button
+                title={t("account.deleteConfirm")}
+                disabled={pending || busy}
+                onPress={() =>
+                  void run(async () => {
+                    try {
+                      await deleteAccount(session.user.id);
+                    } catch (error) {
+                      console.error(
+                        "Account deletion failed",
+                        error instanceof Error ? error.name : "Error",
+                      );
+                      throw new LocalizedError("account.deleteFailed");
+                    }
+                  })
+                }
+              />
+              <Button
+                title={t("account.deleteCancel")}
+                disabled={pending}
+                onPress={() => setConfirmDelete(false)}
+              />
+            </>
+          )}
         </>
       )}
       {!!feedback && <T>{feedback}</T>}
+      <Button
+        title={t("account.privacy")}
+        onPress={() => router.push("/privacy")}
+      />
     </Card>
   );
 }

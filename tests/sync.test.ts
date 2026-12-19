@@ -195,6 +195,7 @@ function harness(server: RemoteWorkspace | null) {
       };
       return server.revision;
     }),
+    deleteAccount: vi.fn(async () => {}),
   } satisfies Remote;
   const base: BaseStore = {
     load: async () => saved,

@@ -4,12 +4,18 @@ export const resources = {
     "account.back": "설정으로 돌아가기",
     "account.conflict": "다른 기기에서 데이터가 변경되었습니다. 계정 데이터를 새로고침한 뒤 다시 시도하세요.",
     "account.connecting": "로그인을 완료하는 중…",
+    "account.delete": "계정 삭제",
+    "account.deleteCancel": "취소",
+    "account.deleteConfirm": "영구 삭제",
+    "account.deleteFailed": "계정을 삭제하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.",
+    "account.deleteWarning": "계정과 서버에 동기화된 모든 루틴·기록·프로젝트가 영구 삭제되며 되돌릴 수 없습니다. 이 기기의 게스트 데이터는 그대로 남습니다.",
     "account.google": "Google로 계속하기",
     "account.guest": "게스트 모드 · 데이터는 이 기기에만 저장됩니다.",
     "account.import": "이 기기의 게스트 데이터 가져오기",
     "account.loginFailed": "계정을 연결하지 못했습니다. 잠시 후 다시 시도하세요.",
     "account.noGuestData": "가져올 게스트 데이터가 없습니다.",
     "account.online": "같은 계정으로 로그인한 기기에서 루틴과 기록을 공유합니다.",
+    "account.privacy": "개인정보처리방침",
     "account.providerUnavailable": "이 로그인 방식은 아직 설정되지 않았습니다.",
     "account.refresh": "계정 데이터 새로고침",
     "account.signOut": "로그아웃",
@@ -416,12 +422,18 @@ export const resources = {
     "account.back": "Back to settings",
     "account.conflict": "Data changed on another device. Refresh account data and try again.",
     "account.connecting": "Completing sign-in…",
+    "account.delete": "Delete account",
+    "account.deleteCancel": "Cancel",
+    "account.deleteConfirm": "Delete permanently",
+    "account.deleteFailed": "Couldn't delete the account. Check your connection and try again.",
+    "account.deleteWarning": "Your account and all routines, records and projects synced to the server will be permanently deleted. This can't be undone. Guest data on this device stays.",
     "account.google": "Continue with Google",
     "account.guest": "Guest mode · Data stays on this device.",
     "account.import": "Import guest data from this device",
     "account.loginFailed": "Could not connect the account. Try again in a moment.",
     "account.noGuestData": "There is no guest data to import.",
     "account.online": "Share routines and records across devices signed in to this account.",
+    "account.privacy": "Privacy policy",
     "account.providerUnavailable": "This sign-in method has not been configured yet.",
     "account.refresh": "Refresh account data",
     "account.signOut": "Sign out",
@@ -831,12 +843,18 @@ export interface MessageParams {
   "account.back": Record<never, never>;
   "account.conflict": Record<never, never>;
   "account.connecting": Record<never, never>;
+  "account.delete": Record<never, never>;
+  "account.deleteCancel": Record<never, never>;
+  "account.deleteConfirm": Record<never, never>;
+  "account.deleteFailed": Record<never, never>;
+  "account.deleteWarning": Record<never, never>;
   "account.google": Record<never, never>;
   "account.guest": Record<never, never>;
   "account.import": Record<never, never>;
   "account.loginFailed": Record<never, never>;
   "account.noGuestData": Record<never, never>;
   "account.online": Record<never, never>;
+  "account.privacy": Record<never, never>;
   "account.providerUnavailable": Record<never, never>;
   "account.refresh": Record<never, never>;
   "account.signOut": Record<never, never>;
