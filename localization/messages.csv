@@ -425,3 +425,6 @@ backup.invalid,Finish Coach 백업 파일이 아니거나 손상된 파일입니
 backup.unsupported,더 새로운 버전의 앱에서 만든 백업입니다. 앱을 업데이트한 뒤 다시 시도하세요.,This backup was made by a newer version of the app. Update the app and try again.,Backup error,src/domain/backup.ts
 backup.shareUnavailable,이 기기에서는 파일 공유를 사용할 수 없습니다.,File sharing isn't available on this device.,Backup error,src/services/backup.ts
 backup.failed,백업 작업을 완료하지 못했습니다. 다시 시도하세요.,Couldn't finish the backup. Try again.,Backup error,src/ui/BackupSettings.tsx
+errors.screenCrashedTitle,문제가 발생했어요,Something went wrong,Error boundary title,src/ui/AppErrorBoundary.tsx
+errors.screenCrashedBody,화면을 표시하는 중 오류가 발생했습니다. 저장된 데이터는 안전합니다.,An error occurred while showing this screen. Your saved data is safe.,Error boundary body,src/ui/AppErrorBoundary.tsx
+errors.tryAgain,다시 시도,Try again,Error boundary action,src/ui/AppErrorBoundary.tsx

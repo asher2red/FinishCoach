@@ -25,6 +25,7 @@ import type { Repository } from "./repository";
 import { workspaceOf, Workspace } from "../domain/workspace";
 import type { SyncSession } from "../account/sync";
 import { OfflineError } from "../account/sync";
+import { reportError } from "../services/errorReporting";
 import { reconcileNotifications } from "../services/notifications";
 export type SyncStatus = "off" | "syncing" | "synced" | "offline" | "error";
 const syncDelay = 1500,
@@ -108,10 +109,7 @@ export function Provider({
         if (active.current) await reconcile(s);
         scheduleSync.current(0);
       } catch (e) {
-        console.error(
-          "Storage initialization failed",
-          e instanceof Error ? e.name : "Error",
-        );
+        reportError(e, { source: "storage" });
         setError(errorMessage(e, "errors.unable.to.open.storage"));
       }
     });
@@ -213,8 +211,7 @@ export function Provider({
         } catch (e) {
           if (!active.current) return;
           const offline = e instanceof OfflineError;
-          if (!offline)
-            console.error("Sync failed", e instanceof Error ? e.name : "Error");
+          if (!offline) reportError(e, { source: "sync" });
           setSyncStatus(offline ? "offline" : "error");
           return;
         }

@@ -17,6 +17,11 @@ import { Platform, View } from "react-native";
 import { BottomNavigation } from "../navigation/BottomNavigation";
 import { useAppTheme } from "../ui/useAppTheme";
 import { ThemeRuntime } from "../ui/ThemeRuntime";
+import { installGlobalErrorHandler } from "../services/errorReporting";
+
+export { AppErrorBoundary as ErrorBoundary } from "../ui/AppErrorBoundary";
+
+installGlobalErrorHandler();
 
 function AppFrame() {
   const c = useAppTheme();

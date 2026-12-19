@@ -231,6 +231,8 @@ errors.enter.the.completion.time.in.yyyy.mm.dd.hh	완료 시각을 YYYY-MM-DD HH
 errors.enter.the.notification.time.in.hh.mm.format	알림 시각은 HH:mm 형식입니다.	Enter the notification time in HH:mm format.	App display text in src/domain/model.ts. Keep named placeholders and date format tokens unchanged.	src/domain/model.ts
 errors.enter.the.start.date.in.yyyy.mm.dd.format	시작일을 YYYY-MM-DD 형식으로 입력하세요.	Enter the start date in YYYY-MM-DD format.	App display text in src/domain/model.ts. Keep named placeholders and date format tokens unchanged.	src/domain/model.ts
 errors.no.active.routine.was.found	활성 루틴을 찾을 수 없습니다.	No active routine was found.	App display text in src/domain/engine.ts. Keep named placeholders and date format tokens unchanged.	src/domain/engine.ts
+errors.screenCrashedBody	화면을 표시하는 중 오류가 발생했습니다. 저장된 데이터는 안전합니다.	An error occurred while showing this screen. Your saved data is safe.	Error boundary body	src/ui/AppErrorBoundary.tsx
+errors.screenCrashedTitle	문제가 발생했어요	Something went wrong	Error boundary title	src/ui/AppErrorBoundary.tsx
 errors.select.at.least.one.weekday	요일을 선택하세요.	Select at least one weekday.	App display text in src/domain/model.ts. Keep named placeholders and date format tokens unchanged.	src/domain/model.ts
 errors.the.milestone.list.has.changed.reopen.the.editor	마일스톤 목록이 변경되었습니다. 편집 화면을 다시 열어주세요.	The milestone list has changed. Reopen the editor.	App display text in src/domain/projects.ts. Keep named placeholders and date format tokens unchanged.	src/domain/projects.ts
 errors.the.project.was.not.found	프로젝트를 찾을 수 없습니다.	The project was not found.	App display text in src/domain/projects.ts. Keep named placeholders and date format tokens unchanged.	src/domain/projects.ts
@@ -240,6 +242,7 @@ errors.the.target.date.must.be.on.or.after.the	목표일은 시작일 이후여�
 errors.this.browser.does.not.support.indexeddb	이 브라우저는 IndexedDB를 지원하지 않습니다.	This browser does not support IndexedDB.	App display text in src/data/storage.web.ts. Keep named placeholders and date format tokens unchanged.	src/data/storage.web.ts
 errors.this.data.version.is.not.supported	지원되지 않는 데이터 버전입니다.	This data version is not supported.	App display text in src/data/context.tsx. Keep named placeholders and date format tokens unchanged.	src/data/context.tsx
 errors.this.local.date.or.time.does.not.exist	존재하지 않는 현지 날짜 또는 시각입니다.	This local date or time does not exist.	App display text in src/domain/model.ts. Keep named placeholders and date format tokens unchanged.	src/domain/model.ts
+errors.tryAgain	다시 시도	Try again	Error boundary action	src/ui/AppErrorBoundary.tsx
 errors.unable.to.open.storage	저장소를 열 수 없습니다.	Unable to open storage.	App display text in src/data/context.tsx. Keep named placeholders and date format tokens unchanged.	src/data/context.tsx
 errors.your.data.was.saved.but.notifications.could.not.be	데이터는 저장되었습니다. 알림 예약에 실패했습니다. 앱을 다시 열면 재시도합니다.	Your data was saved, but notifications could not be scheduled. Reopen the app to retry.	App display text in src/data/context.tsx. Keep named placeholders and date format tokens unchanged.	src/data/context.tsx
 language.automatic	현재 기기 또는 브라우저의 선호 언어를 사용하고 있습니다.	Currently using your device or browser language.	Complete UI message; named interpolation	src/screens/Coach.tsx

@@ -233,6 +233,8 @@ export const resources = {
     "errors.enter.the.notification.time.in.hh.mm.format": "알림 시각은 HH:mm 형식입니다.",
     "errors.enter.the.start.date.in.yyyy.mm.dd.format": "시작일을 YYYY-MM-DD 형식으로 입력하세요.",
     "errors.no.active.routine.was.found": "활성 루틴을 찾을 수 없습니다.",
+    "errors.screenCrashedBody": "화면을 표시하는 중 오류가 발생했습니다. 저장된 데이터는 안전합니다.",
+    "errors.screenCrashedTitle": "문제가 발생했어요",
     "errors.select.at.least.one.weekday": "요일을 선택하세요.",
     "errors.the.milestone.list.has.changed.reopen.the.editor": "마일스톤 목록이 변경되었습니다. 편집 화면을 다시 열어주세요.",
     "errors.the.project.was.not.found": "프로젝트를 찾을 수 없습니다.",
@@ -242,6 +244,7 @@ export const resources = {
     "errors.this.browser.does.not.support.indexeddb": "이 브라우저는 IndexedDB를 지원하지 않습니다.",
     "errors.this.data.version.is.not.supported": "지원되지 않는 데이터 버전입니다.",
     "errors.this.local.date.or.time.does.not.exist": "존재하지 않는 현지 날짜 또는 시각입니다.",
+    "errors.tryAgain": "다시 시도",
     "errors.unable.to.open.storage": "저장소를 열 수 없습니다.",
     "errors.your.data.was.saved.but.notifications.could.not.be": "데이터는 저장되었습니다. 알림 예약에 실패했습니다. 앱을 다시 열면 재시도합니다.",
     "language.automatic": "현재 기기 또는 브라우저의 선호 언어를 사용하고 있습니다.",
@@ -661,6 +664,8 @@ export const resources = {
     "errors.enter.the.notification.time.in.hh.mm.format": "Enter the notification time in HH:mm format.",
     "errors.enter.the.start.date.in.yyyy.mm.dd.format": "Enter the start date in YYYY-MM-DD format.",
     "errors.no.active.routine.was.found": "No active routine was found.",
+    "errors.screenCrashedBody": "An error occurred while showing this screen. Your saved data is safe.",
+    "errors.screenCrashedTitle": "Something went wrong",
     "errors.select.at.least.one.weekday": "Select at least one weekday.",
     "errors.the.milestone.list.has.changed.reopen.the.editor": "The milestone list has changed. Reopen the editor.",
     "errors.the.project.was.not.found": "The project was not found.",
@@ -670,6 +675,7 @@ export const resources = {
     "errors.this.browser.does.not.support.indexeddb": "This browser does not support IndexedDB.",
     "errors.this.data.version.is.not.supported": "This data version is not supported.",
     "errors.this.local.date.or.time.does.not.exist": "This local date or time does not exist.",
+    "errors.tryAgain": "Try again",
     "errors.unable.to.open.storage": "Unable to open storage.",
     "errors.your.data.was.saved.but.notifications.could.not.be": "Your data was saved, but notifications could not be scheduled. Reopen the app to retry.",
     "language.automatic": "Currently using your device or browser language.",
@@ -1092,6 +1098,8 @@ export interface MessageParams {
   "errors.enter.the.notification.time.in.hh.mm.format": Record<never, never>;
   "errors.enter.the.start.date.in.yyyy.mm.dd.format": Record<never, never>;
   "errors.no.active.routine.was.found": Record<never, never>;
+  "errors.screenCrashedBody": Record<never, never>;
+  "errors.screenCrashedTitle": Record<never, never>;
   "errors.select.at.least.one.weekday": Record<never, never>;
   "errors.the.milestone.list.has.changed.reopen.the.editor": Record<never, never>;
   "errors.the.project.was.not.found": Record<never, never>;
@@ -1101,6 +1109,7 @@ export interface MessageParams {
   "errors.this.browser.does.not.support.indexeddb": Record<never, never>;
   "errors.this.data.version.is.not.supported": Record<never, never>;
   "errors.this.local.date.or.time.does.not.exist": Record<never, never>;
+  "errors.tryAgain": Record<never, never>;
   "errors.unable.to.open.storage": Record<never, never>;
   "errors.your.data.was.saved.but.notifications.could.not.be": Record<never, never>;
   "language.automatic": Record<never, never>;
