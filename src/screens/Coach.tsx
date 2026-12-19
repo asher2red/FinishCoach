@@ -9,7 +9,7 @@ import { formatRaw } from "../i18n/core";
 import { LanguageSettings } from "../ui/LanguageSettings";
 import { LocalizedError, type AppMessage } from "../i18n/core";
 import { useI18n } from "../i18n/context";
-import React, { useState, useMemo, useRef } from "react";
+import React, { useEffect, useState, useMemo, useRef } from "react";
 import { View, Text, ScrollView, Modal, Platform } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { useStore } from "../data/context";
@@ -54,6 +54,8 @@ import { AnalyticsDashboard } from "../ui/AnalyticsDashboard";
 import { AchievementEntry } from "../ui/Achievements";
 import { AccountSettings } from "../ui/AccountSettings";
 import { NotificationSettings } from "../ui/NotificationSettings";
+import { BackupSettings } from "../ui/BackupSettings";
+import { completionFeedback } from "../services/haptics";
 import { shiftPeriod } from "../domain/pickers";
 import { periodRange, Period } from "../domain/analytics";
 const EditorInsets = Platform.OS === "web" ? React.Fragment : SafeAreaProvider;
@@ -97,6 +99,28 @@ export default function Coach({ section = "오늘" }: { section?: string }) {
     [log, setLog] = useState<CompletionLog | null>(null),
     [message, setMessage] = useState<AppMessage>("");
   const projectSavePending = useRef(false);
+  const [undoLogId, setUndoLogId] = useState<string | null>(null);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+  useEffect(() => () => clearTimeout(undoTimer.current), []);
+  /** Completes an activity, taps the device, and offers a short undo. */
+  const completeActivity = async (
+    routineId: string,
+    occurrenceId: string | null = null,
+  ) => {
+    let logId: string | null = null;
+    const saved = await mutate((next) => {
+      const before = next.logs.length;
+      complete(next, routineId, occurrenceId);
+      if (next.logs.length > before) logId = next.logs[next.logs.length - 1].id;
+    });
+    if (!saved || !logId) return;
+    void completionFeedback();
+    clearTimeout(undoTimer.current);
+    setUndoLogId(logId);
+    undoTimer.current = setTimeout(() => setUndoLogId(null), 6000);
+  };
   const [newMilestoneId, setNewMilestoneId] = useState<string | null>(null);
   const [completionTime, setCompletionTime] = useState("");
   const [milestoneDrafts, setMilestoneDrafts] = useState<ProjectMilestone[]>(
@@ -254,8 +278,7 @@ export default function Coach({ section = "오늘" }: { section?: string }) {
                           fontWeight: "700",
                         }}
                       >
-                        {percent}
-                        %
+                        {percent}%
                       </Text>
                       <Text style={{ color: c.tones.today.ink }}>
                         {tr("today.summary", {
@@ -354,9 +377,7 @@ export default function Coach({ section = "오늘" }: { section?: string }) {
                                   selected
                                   disabled={busy}
                                   onPress={() =>
-                                    void mutate((s) =>
-                                      complete(s, o.routineId, o.id),
-                                    )
+                                    void completeActivity(o.routineId, o.id)
                                   }
                                 />
                                 <Button
@@ -419,9 +440,7 @@ export default function Coach({ section = "오늘" }: { section?: string }) {
                           <Button
                             title={tr("coach.record.activity.now")}
                             disabled={busy}
-                            onPress={() =>
-                              void mutate((s) => complete(s, r.id))
-                            }
+                            onPress={() => void completeActivity(r.id)}
                           />
                         </Card>
                       ))}
@@ -668,6 +687,7 @@ export default function Coach({ section = "오늘" }: { section?: string }) {
                     <ThemeSettings />
                     <PurchaseSettings />
                     <NotificationSettings />
+                    <BackupSettings />
                   </>
                 )}
                 {page === "통계" && (
@@ -964,6 +984,49 @@ export default function Coach({ section = "오늘" }: { section?: string }) {
             </Text>
           </View>
         </ScrollView>
+        {!!undoLogId && (
+          <View
+            accessibilityLiveRegion="polite"
+            style={{
+              position: "absolute",
+              left: 16,
+              right: 16,
+              bottom: Platform.OS === "web" ? 88 : 16,
+              alignItems: "center",
+            }}
+          >
+            <View
+              style={{
+                width: "100%",
+                maxWidth: 480,
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 12,
+                paddingVertical: 10,
+                paddingHorizontal: 16,
+                borderRadius: 16,
+                backgroundColor: c.text,
+              }}
+            >
+              <Text style={{ color: c.bg, fontWeight: "700", flexShrink: 1 }}>
+                {tr("coach.completedToast")}
+              </Text>
+              <Text
+                accessibilityRole="button"
+                onPress={() => {
+                  const id = undoLogId;
+                  clearTimeout(undoTimer.current);
+                  setUndoLogId(null);
+                  void mutate((next) => undo(next, id));
+                }}
+                style={{ color: c.bg, fontWeight: "800", padding: 6 }}
+              >
+                {tr("coach.undo.completion")}
+              </Text>
+            </View>
+          </View>
+        )}
         <Modal
           visible={!!routine || !!project || !!log}
           animationType="slide"

@@ -68,6 +68,15 @@ analytics.dashboard.weekly.activity.chart	주간 실행 그래프	Weekly activit
 analytics.dashboard.weekly.goal.completion	이번 주 주간목표 달성률	Weekly goal completion	App display text in src/ui/AnalyticsDashboard.tsx. Keep named placeholders and date format tokens unchanged.	src/ui/AnalyticsDashboard.tsx
 analytics.dashboard.weekly.goals	주간 목표 달성	Weekly goals	App display text in src/ui/AnalyticsDashboard.tsx. Keep named placeholders and date format tokens unchanged.	src/ui/AnalyticsDashboard.tsx
 analytics.dashboard.weekly.goals.are.not.assigned.to.specific.dates	주 N회 목표는 특정 날짜에 배정하지 않습니다.	Weekly goals are not assigned to specific dates.	App display text in src/ui/AnalyticsDashboard.tsx. Keep named placeholders and date format tokens unchanged.	src/ui/AnalyticsDashboard.tsx
+backup.description	루틴·기록·프로젝트를 JSON 파일로 저장하거나 불러옵니다. 불러오면 현재 데이터와 합쳐지고, 같은 항목은 마지막으로 수정한 내용이 남습니다.	Save your routines, records and projects to a JSON file, or load one. Loading merges with your current data; for the same item, the latest edit wins.	Backup settings	src/ui/BackupSettings.tsx
+backup.export	백업 파일 내보내기	Export backup file	Backup settings	src/ui/BackupSettings.tsx
+backup.failed	백업 작업을 완료하지 못했습니다. 다시 시도하세요.	Couldn't finish the backup. Try again.	Backup error	src/ui/BackupSettings.tsx
+backup.import	백업 파일 불러오기	Import backup file	Backup settings	src/ui/BackupSettings.tsx
+backup.imported	백업을 불러왔습니다.	Backup imported.	Backup settings	src/ui/BackupSettings.tsx
+backup.invalid	Finish Coach 백업 파일이 아니거나 손상된 파일입니다.	This isn't a Finish Coach backup, or the file is damaged.	Backup error	src/domain/backup.ts
+backup.shareUnavailable	이 기기에서는 파일 공유를 사용할 수 없습니다.	File sharing isn't available on this device.	Backup error	src/services/backup.ts
+backup.title	백업	Backup	Backup settings	src/ui/BackupSettings.tsx
+backup.unsupported	더 새로운 버전의 앱에서 만든 백업입니다. 앱을 업데이트한 뒤 다시 시도하세요.	This backup was made by a newer version of the app. Update the app and try again.	Backup error	src/domain/backup.ts
 brand.mark.a.little.better.every.day	오늘도, 더 나은 나를 향해.	A little better, every day.	App display text in src/ui/BrandMark.tsx. Keep named placeholders and date format tokens unchanged.	src/ui/BrandMark.tsx
 coach.1.what.would.you.like.to.do	1. 어떤 활동을 할까요?	1. What would you like to do?	App display text in src/screens/Coach.tsx. Keep named placeholders and date format tokens unchanged.	src/screens/Coach.tsx
 coach.2.how.often	2. 얼마나 자주 할까요?	2. How often?	App display text in src/screens/Coach.tsx. Keep named placeholders and date format tokens unchanged.	src/screens/Coach.tsx
@@ -97,6 +106,7 @@ coach.completed.goal.this.week	이번 주 완료 / 목표	Completed / goal this 
 coach.completed.no.fixed.weekdays	회 완료 · 정해진 요일 없이 실행	completed · no fixed weekdays	App display text in src/screens/Coach.tsx. Keep named placeholders and date format tokens unchanged.	src/screens/Coach.tsx
 coach.completed.on	완료일	Completed on	App display text in src/screens/Coach.tsx. Keep named placeholders and date format tokens unchanged.	src/screens/Coach.tsx
 coach.completed.projects	완성한 프로젝트	Completed projects	App display text in src/screens/Coach.tsx. Keep named placeholders and date format tokens unchanged.	src/screens/Coach.tsx
+coach.completedToast	완료했어요!	Done!	Toast after completing an activity	src/screens/Coach.tsx
 coach.completion.by.activity	활동별 완료율	Completion by activity	App display text in src/screens/Coach.tsx. Keep named placeholders and date format tokens unchanged.	src/screens/Coach.tsx
 coach.completion.date	완료 날짜	Completion date	App display text in src/screens/Coach.tsx. Keep named placeholders and date format tokens unchanged.	src/screens/Coach.tsx
 coach.completion.time	완료 시각	Completion time	App display text in src/screens/Coach.tsx. Keep named placeholders and date format tokens unchanged.	src/screens/Coach.tsx

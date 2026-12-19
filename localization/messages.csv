@@ -415,3 +415,13 @@ account.deleteConfirm,영구 삭제,Delete permanently,Account deletion confirma
 account.deleteCancel,취소,Cancel,Account deletion confirmation,src/ui/AccountSettings.tsx
 account.deleteFailed,계정을 삭제하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.,Couldn't delete the account. Check your connection and try again.,Account deletion error,src/ui/AccountSettings.tsx
 account.privacy,개인정보처리방침,Privacy policy,Account settings,src/ui/AccountSettings.tsx
+coach.completedToast,완료했어요!,Done!,Toast after completing an activity,src/screens/Coach.tsx
+backup.title,백업,Backup,Backup settings,src/ui/BackupSettings.tsx
+backup.description,"루틴·기록·프로젝트를 JSON 파일로 저장하거나 불러옵니다. 불러오면 현재 데이터와 합쳐지고, 같은 항목은 마지막으로 수정한 내용이 남습니다.","Save your routines, records and projects to a JSON file, or load one. Loading merges with your current data; for the same item, the latest edit wins.",Backup settings,src/ui/BackupSettings.tsx
+backup.export,백업 파일 내보내기,Export backup file,Backup settings,src/ui/BackupSettings.tsx
+backup.import,백업 파일 불러오기,Import backup file,Backup settings,src/ui/BackupSettings.tsx
+backup.imported,백업을 불러왔습니다.,Backup imported.,Backup settings,src/ui/BackupSettings.tsx
+backup.invalid,Finish Coach 백업 파일이 아니거나 손상된 파일입니다.,"This isn't a Finish Coach backup, or the file is damaged.",Backup error,src/domain/backup.ts
+backup.unsupported,더 새로운 버전의 앱에서 만든 백업입니다. 앱을 업데이트한 뒤 다시 시도하세요.,This backup was made by a newer version of the app. Update the app and try again.,Backup error,src/domain/backup.ts
+backup.shareUnavailable,이 기기에서는 파일 공유를 사용할 수 없습니다.,File sharing isn't available on this device.,Backup error,src/services/backup.ts
+backup.failed,백업 작업을 완료하지 못했습니다. 다시 시도하세요.,Couldn't finish the backup. Try again.,Backup error,src/ui/BackupSettings.tsx

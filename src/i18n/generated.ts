@@ -70,6 +70,15 @@ export const resources = {
     "analytics.dashboard.weekly.goal.completion": "이번 주 주간목표 달성률",
     "analytics.dashboard.weekly.goals": "주간 목표 달성",
     "analytics.dashboard.weekly.goals.are.not.assigned.to.specific.dates": "주 N회 목표는 특정 날짜에 배정하지 않습니다.",
+    "backup.description": "루틴·기록·프로젝트를 JSON 파일로 저장하거나 불러옵니다. 불러오면 현재 데이터와 합쳐지고, 같은 항목은 마지막으로 수정한 내용이 남습니다.",
+    "backup.export": "백업 파일 내보내기",
+    "backup.failed": "백업 작업을 완료하지 못했습니다. 다시 시도하세요.",
+    "backup.import": "백업 파일 불러오기",
+    "backup.imported": "백업을 불러왔습니다.",
+    "backup.invalid": "Finish Coach 백업 파일이 아니거나 손상된 파일입니다.",
+    "backup.shareUnavailable": "이 기기에서는 파일 공유를 사용할 수 없습니다.",
+    "backup.title": "백업",
+    "backup.unsupported": "더 새로운 버전의 앱에서 만든 백업입니다. 앱을 업데이트한 뒤 다시 시도하세요.",
     "brand.mark.a.little.better.every.day": "오늘도, 더 나은 나를 향해.",
     "coach.1.what.would.you.like.to.do": "1. 어떤 활동을 할까요?",
     "coach.2.how.often": "2. 얼마나 자주 할까요?",
@@ -99,6 +108,7 @@ export const resources = {
     "coach.completed.no.fixed.weekdays": "회 완료 · 정해진 요일 없이 실행",
     "coach.completed.on": "완료일",
     "coach.completed.projects": "완성한 프로젝트",
+    "coach.completedToast": "완료했어요!",
     "coach.completion.by.activity": "활동별 완료율",
     "coach.completion.date": "완료 날짜",
     "coach.completion.time": "완료 시각",
@@ -488,6 +498,15 @@ export const resources = {
     "analytics.dashboard.weekly.goal.completion": "Weekly goal completion",
     "analytics.dashboard.weekly.goals": "Weekly goals",
     "analytics.dashboard.weekly.goals.are.not.assigned.to.specific.dates": "Weekly goals are not assigned to specific dates.",
+    "backup.description": "Save your routines, records and projects to a JSON file, or load one. Loading merges with your current data; for the same item, the latest edit wins.",
+    "backup.export": "Export backup file",
+    "backup.failed": "Couldn't finish the backup. Try again.",
+    "backup.import": "Import backup file",
+    "backup.imported": "Backup imported.",
+    "backup.invalid": "This isn't a Finish Coach backup, or the file is damaged.",
+    "backup.shareUnavailable": "File sharing isn't available on this device.",
+    "backup.title": "Backup",
+    "backup.unsupported": "This backup was made by a newer version of the app. Update the app and try again.",
     "brand.mark.a.little.better.every.day": "A little better, every day.",
     "coach.1.what.would.you.like.to.do": "1. What would you like to do?",
     "coach.2.how.often": "2. How often?",
@@ -517,6 +536,7 @@ export const resources = {
     "coach.completed.no.fixed.weekdays": "completed · no fixed weekdays",
     "coach.completed.on": "Completed on",
     "coach.completed.projects": "Completed projects",
+    "coach.completedToast": "Done!",
     "coach.completion.by.activity": "Completion by activity",
     "coach.completion.date": "Completion date",
     "coach.completion.time": "Completion time",
@@ -909,6 +929,15 @@ export interface MessageParams {
   "analytics.dashboard.weekly.goal.completion": Record<never, never>;
   "analytics.dashboard.weekly.goals": Record<never, never>;
   "analytics.dashboard.weekly.goals.are.not.assigned.to.specific.dates": Record<never, never>;
+  "backup.description": Record<never, never>;
+  "backup.export": Record<never, never>;
+  "backup.failed": Record<never, never>;
+  "backup.import": Record<never, never>;
+  "backup.imported": Record<never, never>;
+  "backup.invalid": Record<never, never>;
+  "backup.shareUnavailable": Record<never, never>;
+  "backup.title": Record<never, never>;
+  "backup.unsupported": Record<never, never>;
   "brand.mark.a.little.better.every.day": Record<never, never>;
   "coach.1.what.would.you.like.to.do": Record<never, never>;
   "coach.2.how.often": Record<never, never>;
@@ -938,6 +967,7 @@ export interface MessageParams {
   "coach.completed.no.fixed.weekdays": Record<never, never>;
   "coach.completed.on": Record<never, never>;
   "coach.completed.projects": Record<never, never>;
+  "coach.completedToast": Record<never, never>;
   "coach.completion.by.activity": Record<never, never>;
   "coach.completion.date": Record<never, never>;
   "coach.completion.time": Record<never, never>;

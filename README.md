@@ -8,6 +8,8 @@ Android · iOS · Web에서 사용하는 로컬 우선 루틴·프로젝트 관�
 - 서버 스키마는 `supabase/migrations/`에 있습니다. 새 마이그레이션은 Supabase 대시보드 SQL Editor나 `npx supabase db push`로 적용해야 앱의 해당 기능이 동작합니다.
 - 설정 > 내 계정에서 계정을 영구 삭제할 수 있습니다(`delete_account` RPC). 개인정보처리방침은 앱의 `/privacy` 화면이며 내용은 `src/legal/privacy.ts`에서 관리합니다.
 - Supabase 무료 플랜은 약 1주일간 요청이 없으면 프로젝트를 일시정지합니다. 정지되면 동기화만 멈추고 앱은 로컬 데이터로 계속 동작합니다.
+- 설정 > 백업에서 루틴·기록·프로젝트를 JSON 파일로 내보내고 불러올 수 있습니다(불러오기는 현재 데이터와 병합). 네이티브는 공유 시트, 웹은 파일 다운로드를 사용합니다.
+- `expo-haptics`, `expo-sharing`, `expo-document-picker`가 추가되어 기존 개발 빌드·APK는 다시 빌드해야 합니다.
 
 ## 실행
 
