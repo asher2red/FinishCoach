@@ -58,3 +58,6 @@ example
 /artifacts/ios-simulator/
 /credentials.json
 /credentials/
+
+# Generated privacy policy site (built in CI)
+/site/

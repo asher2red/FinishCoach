@@ -6,8 +6,9 @@ Android · iOS · Web에서 사용하는 로컬 우선 루틴·프로젝트 관�
 
 - 로그인 상태에서도 데이터는 기기의 계정별 로컬 DB에 먼저 저장되고, 백그라운드에서 Supabase와 동기화됩니다. 오프라인에서도 사용할 수 있습니다. [설계](docs/ARCHITECTURE.md#계정-동기화-로컬-우선)
 - 서버 스키마는 `supabase/migrations/`에 있습니다. 새 마이그레이션은 Supabase 대시보드 SQL Editor나 `npx supabase db push`로 적용해야 앱의 해당 기능이 동작합니다.
-- 설정 > 내 계정에서 계정을 영구 삭제할 수 있습니다(`delete_account` RPC). 개인정보처리방침은 앱의 `/privacy` 화면이며 내용은 `src/legal/privacy.ts`에서 관리합니다.
-- Supabase 무료 플랜은 약 1주일간 요청이 없으면 프로젝트를 일시정지합니다. 정지되면 동기화만 멈추고 앱은 로컬 데이터로 계속 동작합니다.
+- iOS 앱은 Google과 함께 Sign in with Apple을 제공합니다(App Store 심사 지침 4.8). Supabase Authentication > Providers > Apple을 켜고 Client IDs에 `com.finishcoach.app`을 등록해야 동작합니다. 네이티브 전용이라 Services ID·키 설정은 필요 없습니다.
+- 설정 > 내 계정에서 계정을 영구 삭제할 수 있습니다(`delete_account` RPC). 개인정보처리방침은 앱의 `/privacy` 화면이며 내용은 `src/legal/privacy.ts`에서 관리합니다. 같은 내용이 `main`에 반영될 때 GitHub Pages(https://asher2red.github.io/FinishCoach/privacy/)로 배포됩니다(`npm run build:privacy`로 로컬 생성).
+- Supabase 무료 플랜은 약 1주일간 요청이 없으면 프로젝트를 일시정지합니다. 정지되면 동기화만 멈추고 앱은 로컬 데이터로 계속 동작합니다. `.github/workflows/supabase-keepalive.yml`이 매일 요청을 보내 정지를 막고, 이미 정지된 경우 실패 메일로 알립니다.
 - 설정 > 백업에서 루틴·기록·프로젝트를 JSON 파일로 내보내고 불러올 수 있습니다(불러오기는 현재 데이터와 병합). 네이티브는 공유 시트, 웹은 파일 다운로드를 사용합니다.
 - 화면 렌더링 오류는 `ErrorBoundary`(다시 시도 화면)로 처리하고, 예기치 못한 오류는 `src/services/errorReporting.ts` 한 곳으로 모입니다. 크래시 수집 서비스는 아직 연결하지 않았습니다.
 - `expo-haptics`, `expo-sharing`, `expo-document-picker`가 추가되어 기존 개발 빌드·APK는 다시 빌드해야 합니다.

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { router } from "expo-router";
 import { useAuth, signInWithGoogle } from "../account/auth";
+import { signInWithApple } from "../account/apple";
+import { AppleSignInButton } from "./AppleSignInButton";
 import { cloud } from "../account/client";
 import {
   deleteAccount,
@@ -37,6 +39,10 @@ export function AccountSettings() {
       {!session ? (
         <>
           <T>{t("account.guest")}</T>
+          <AppleSignInButton
+            disabled={pending}
+            onPress={() => void run(signInWithApple)}
+          />
           <Button
             title={t("account.google")}
             disabled={pending}

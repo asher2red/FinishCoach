@@ -25,7 +25,7 @@ export function privacyText(locale: string): Policy {
         {
           heading: "2. 처리하는 개인정보와 목적",
           body: [
-            "Google 계정 로그인(선택): 이메일 주소, Google 계정 식별자, 이름·프로필 사진(Google이 제공하는 경우). 목적: 계정 식별과 여러 기기 간 데이터 동기화.",
+            "Google 또는 Apple 계정 로그인(선택): 이메일 주소, 계정 식별자, 이름·프로필 사진(제공되는 경우). Apple로 로그인하면서 이메일 가리기를 선택하면 Apple이 만든 전달용 주소만 받습니다. 목적: 계정 식별과 여러 기기 간 데이터 동기화.",
             "동기화 데이터(로그인 시): 사용자가 입력한 루틴, 일정, 완료 기록, 메모, 프로젝트와 마일스톤. 목적: 같은 계정으로 로그인한 기기 간 동기화와 백업.",
             "구매 정보(유료 기능 구매 시): 익명 구매자 식별자, 구매 상품·일시·상태. 목적: 구매 확인과 복원. 결제 수단 정보는 Apple·Google이 처리하며 운영자는 받지 않습니다.",
             "알림 설정, 테마, 언어 같은 앱 설정은 기기에만 저장합니다. 앱은 광고, 위치 정보, 연락처, 행동 분석 도구를 사용하지 않습니다.",
@@ -35,7 +35,7 @@ export function privacyText(locale: string): Policy {
           heading: "3. 처리 위탁과 국외 이전",
           body: [
             "Supabase Inc.: 계정 인증과 동기화 데이터 저장. 로그인 시 및 동기화할 때마다 인터넷을 통해 Supabase가 운영하는 해외 클라우드 서버로 전송될 수 있습니다.",
-            "Google LLC: Google 로그인 인증.",
+            "Google LLC, Apple Inc.: Google 로그인과 Apple로 로그인 인증.",
             "RevenueCat Inc., Apple Inc., Google LLC: 인앱 구매 처리와 확인.",
             "운영자는 위 목적 외에 개인정보를 제3자에게 제공하거나 판매하지 않습니다. 국외 이전을 원하지 않으면 로그인하지 않고 게스트 모드로 사용할 수 있으며, 이 경우 동기화 기능을 이용할 수 없습니다.",
           ],
@@ -82,7 +82,7 @@ export function privacyText(locale: string): Policy {
       {
         heading: "2. What we process and why",
         body: [
-          "Google sign-in (optional): email address, Google account identifier, and name and profile photo if Google provides them, to identify your account and sync data across devices.",
+          "Google or Apple sign-in (optional): email address, account identifier, and name and profile photo if provided. If you choose Hide My Email with Sign in with Apple, we only receive Apple's relay address. Used to identify your account and sync data across devices.",
           "Synced data (when signed in): the routines, schedules, completion records, notes, projects and milestones you enter, to sync and back them up across devices signed in to your account.",
           "Purchases (if you buy a paid feature): an anonymous purchaser ID and the product, date and status of purchases, to verify and restore them. Apple and Google handle payment details; we never receive them.",
           "Settings such as notifications, theme and language stay on your device. The app has no ads, location, contacts or behavioral analytics.",
@@ -92,7 +92,7 @@ export function privacyText(locale: string): Policy {
         heading: "3. Service providers and international transfer",
         body: [
           "Supabase Inc. stores account authentication and synced data. When you sign in and whenever the app syncs, data may be sent over the internet to cloud servers operated by Supabase outside your country.",
-          "Google LLC provides Google sign-in.",
+          "Google LLC and Apple Inc. provide Google sign-in and Sign in with Apple.",
           "RevenueCat Inc., Apple Inc. and Google LLC process and verify in-app purchases.",
           "We do not sell your personal information or share it for any other purpose. To avoid the transfer, use guest mode without signing in; syncing is then unavailable.",
         ],

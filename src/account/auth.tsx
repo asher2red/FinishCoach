@@ -2,8 +2,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { AppState, Platform } from "react-native";
 import { openAuthSessionAsync } from "expo-web-browser";
 import type { Session } from "@supabase/supabase-js";
-import { LocalizedError } from "../i18n/core";
-import { cloud, projectUrl, publishableKey } from "./client";
+import { cloud } from "./client";
+import { ensureProvider } from "./providers";
 
 type AuthState = { ready: boolean; session: Session | null };
 const AuthContext = createContext<AuthState>({ ready: false, session: null });
@@ -20,13 +20,7 @@ export function finishSignIn(code: string) {
 }
 
 export async function signInWithGoogle() {
-  const availability = await fetch(projectUrl + "/auth/v1/settings", {
-    headers: { apikey: publishableKey },
-  });
-  if (!availability.ok) throw new Error("Could not check login providers");
-  const { external } = await availability.json();
-  if (external?.google !== true)
-    throw new LocalizedError("account.providerUnavailable");
+  await ensureProvider("google");
   const web = Platform.OS === "web";
   const redirectTo = web
     ? new URL("/auth/callback", window.location.origin).href
