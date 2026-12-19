@@ -1,4 +1,10 @@
 import { message as msg } from "../i18n/core";
+/**
+ * The purchase test card is only for builds made to test in-app purchases.
+ * Store builds (flag unset) do not show it.
+ */
+export const purchaseTestVisible =
+  process.env.EXPO_PUBLIC_IAP_TEST_ENABLED === "true";
 export const purchaseConfig = {
   offering: "test",
   package: "test_purchase",

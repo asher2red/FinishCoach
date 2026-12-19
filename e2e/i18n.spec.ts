@@ -167,10 +167,7 @@ test.describe("English device language", () => {
       page.getByRole("radio", { name: "Dark background", exact: true }),
     ).toBeChecked();
     await page
-      .getByText(
-        "In-app purchase testing is available in the Android and iOS apps.",
-        { exact: true },
-      )
+      .getByRole("button", { name: "Export backup file", exact: true })
       .scrollIntoViewIfNeeded();
     await page.screenshot({
       path: "docs/i18n-settings-en-dark.png",

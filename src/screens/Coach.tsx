@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Platform } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Theme, T, Card, Row, Button } from "../ui/design";
 import { PurchaseSettings } from "../ui/PurchaseSettings";
+import { purchaseTestVisible } from "../purchases/config";
 import { ThemeSettings } from "../ui/ThemeSettings";
 import { BrandMark } from "../ui/BrandMark";
 import { MenuNavigation } from "../navigation/MenuNavigation";
@@ -123,7 +124,7 @@ export default function Coach({ section = "오늘" }: { section?: string }) {
                     <>
                       <LanguageSettings />
                       <ThemeSettings />
-                      <PurchaseSettings />
+                      {purchaseTestVisible && <PurchaseSettings />}
                       <NotificationSettings />
                       <BackupSettings />
                     </>
