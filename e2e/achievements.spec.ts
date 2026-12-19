@@ -8,6 +8,11 @@ test("history opens the runner and shows completed activity by day", async ({
   await page.getByLabel("활동 이름 (직접 추가 가능)").fill("아침 독서");
   await page.getByRole("button", { name: "루틴 저장", exact: true }).click();
   await page.getByRole("button", { name: "완료", exact: true }).click();
+  // The store commits to IndexedDB before updating the UI; navigating earlier
+  // reloads the page before the completion is saved.
+  await expect(
+    page.getByRole("button", { name: "완료 취소" }).first(),
+  ).toBeVisible();
 
   await page.goto("/history");
   await page.getByRole("button", { name: "달성률 확인하기" }).click();
